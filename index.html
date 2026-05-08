@@ -23,14 +23,15 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    height: 100%;
+    min-height: 100%;
     background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     color: #fff;
-    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
+  body { min-height: 100vh; }
   .wrap {
-    min-height: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -43,75 +44,231 @@
     background: #fff;
     border-radius: 24px;
     display: flex; align-items: center; justify-content: center;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
     box-shadow: 0 12px 32px rgba(0,0,0,.18);
-    font-size: 48px;
+    overflow: hidden;
   }
+  .logo img { width: 100%; height: 100%; object-fit: cover; }
   h1 { font-size: 24px; font-weight: 800; margin-bottom: 8px; letter-spacing: -.02em; }
-  p  { font-size: 15px; opacity: .92; line-height: 1.55; margin-bottom: 28px; }
+  .sub { font-size: 14px; opacity: .92; line-height: 1.55; margin-bottom: 24px; }
 
   .btn {
-    display: inline-block;
+    display: inline-flex; align-items: center; gap: 8px;
     background: #fff; color: #E65100;
-    font-weight: 700; font-size: 16px;
-    padding: 14px 28px; border-radius: 999px;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    font-weight: 800; font-size: 16px;
+    padding: 15px 28px; border-radius: 999px;
+    text-decoration: none; border: none;
+    box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    cursor: pointer;
     transition: transform .1s ease;
   }
   .btn:active { transform: scale(.97); }
+  .btn.primary {
+    background: #fff; color: #E65100;
+    font-size: 17px; padding: 17px 32px;
+  }
+  .btn.ghost {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    box-shadow: none;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,.35);
+  }
+  .btn-row { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 
   .guide {
-    margin-top: 32px;
+    margin-top: 28px;
     background: rgba(255,255,255,.14);
     backdrop-filter: blur(6px);
     border-radius: 16px;
-    padding: 18px 20px;
-    max-width: 360px;
+    padding: 20px 22px;
+    max-width: 380px;
+    width: 100%;
     text-align: left;
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.6;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
   }
-  .guide b { display: block; margin-bottom: 6px; font-size: 14px; }
-  .guide + .guide { margin-top: 12px; }
-  .hide-when-installed { display: block; }
+  .guide-title {
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step {
+    display: flex; gap: 12px; margin-bottom: 10px;
+    align-items: flex-start;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; color: #E65100;
+    font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .step-text { flex: 1; }
+  .step-text b { font-weight: 700; }
+  .icon-inline {
+    display: inline-flex; vertical-align: middle;
+    width: 22px; height: 22px;
+    background: rgba(255,255,255,.28);
+    border-radius: 6px;
+    align-items: center; justify-content: center;
+    margin: 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .hidden { display: none !important; }
+
+  /* iOS 화살표 안내 (공유 버튼 가리키기) */
+  .ios-arrow-hint {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    pointer-events: none;
+    animation: bounce 1.4s infinite ease-in-out;
+  }
+  .ios-arrow-hint .bubble {
+    background: #fff; color: #E65100;
+    font-weight: 800; font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.2);
+    white-space: nowrap;
+  }
+  .ios-arrow-hint .arrow {
+    width: 0; height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid #fff;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
+  }
 
   /* 홈화면에서 실행됐을 땐 안내 숨김 */
   @media (display-mode: standalone) {
-    .hide-when-installed { display: none; }
-    .wrap { justify-content: center; }
+    .install-section, .ios-arrow-hint { display: none !important; }
   }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="logo">🏨</div>
+    <div class="logo"><img src="icon-192.png" alt="꿀스테이 PMS" /></div>
     <h1>꿀스테이 PMS</h1>
-    <p>파트너 모바일 PMS<br/>로그인 페이지로 이동합니다</p>
+    <div class="sub">홈 화면에 추가하면<br/>앱처럼 한 번에 실행돼요</div>
 
-    <a class="btn" href="https://pms.coolstay.co.kr/motel-biz-mobile/login">PMS 로그인 열기</a>
+    <div class="install-section">
+      <!-- Android: 설치 가능할 때 큰 버튼 노출 -->
+      <div id="android-install" class="hidden">
+        <button class="btn primary" id="install-btn">📲 홈 화면에 추가하기</button>
+      </div>
 
-    <div class="guide hide-when-installed">
-      <b>📱 iPhone (Safari)</b>
-      하단 <b>공유 버튼 (⬆️)</b> → <b>"홈 화면에 추가"</b>
-    </div>
-    <div class="guide hide-when-installed">
-      <b>🤖 Android (Chrome)</b>
-      우측 상단 <b>⋮ 메뉴</b> → <b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b>
+      <!-- iOS 안내 -->
+      <div id="ios-guide" class="guide hidden">
+        <div class="guide-title">📱 iPhone에서 홈 화면에 추가하는 법</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">화면 하단의 <b>공유 버튼 <span class="icon-inline">⬆︎</span></b> 을 눌러주세요</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">메뉴를 내려서 <b>"홈 화면에 추가"</b> 선택</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">우측 상단 <b>"추가"</b> 버튼 누르면 끝!</div>
+        </div>
+      </div>
+
+      <!-- Android에서 설치 프롬프트 미발생 시 -->
+      <div id="android-guide" class="guide hidden">
+        <div class="guide-title">🤖 Android에서 홈 화면에 추가하는 법</div>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">우측 상단 <b>⋮ 메뉴</b> 버튼을 눌러주세요</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text"><b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b> 선택</div>
+        </div>
+      </div>
+
+      <!-- 데스크톱 / 기타 -->
+      <div id="desktop-guide" class="guide hidden">
+        <div class="guide-title">💡 휴대폰으로 열어주세요</div>
+        <div class="step-text">이 페이지를 <b>휴대폰의 Safari(아이폰)</b> 또는 <b>Chrome(안드로이드)</b>으로 열면<br/>홈 화면에 추가할 수 있어요.</div>
+      </div>
+
+      <!-- 항상 노출: 일단 PMS 들어가기 -->
+      <div style="margin-top: 24px;">
+        <a class="btn ghost" href="https://pms.coolstay.co.kr/motel-biz-mobile/login">바로 PMS 로그인하기 →</a>
+      </div>
     </div>
   </div>
 
-<script>
-  // 홈화면에서 실행(standalone)되면 자동으로 PMS 로그인으로 이동
-  (function () {
-    var isStandalone =
-      window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true;
+  <!-- iOS에서 공유버튼 가리키는 화살표 -->
+  <div class="ios-arrow-hint" id="ios-arrow">
+    <div class="bubble">여기 공유 버튼을 눌러주세요</div>
+    <div class="arrow"></div>
+  </div>
 
-    if (isStandalone) {
-      location.replace('https://pms.coolstay.co.kr/motel-biz-mobile/login');
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /Android/i.test(ua);
+  var isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  // 홈화면에서 실행 중이면 PMS로 자동 이동
+  if (isStandalone) {
+    location.replace('https://pms.coolstay.co.kr/motel-biz-mobile/login');
+    return;
+  }
+
+  // 1) Android: beforeinstallprompt 잡으면 큰 버튼 노출
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('android-install').classList.remove('hidden');
+    document.getElementById('android-guide').classList.add('hidden');
+  });
+
+  document.getElementById('install-btn').addEventListener('click', async function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    var choice = await deferredPrompt.userChoice;
+    if (choice && choice.outcome === 'accepted') {
+      document.getElementById('android-install').innerHTML =
+        '<div style="background:rgba(255,255,255,.95);color:#2e7d32;padding:16px 22px;border-radius:14px;font-weight:700;">✓ 홈 화면에 추가됐어요!</div>';
     }
-  })();
+    deferredPrompt = null;
+  });
+
+  // 2) 플랫폼별 안내 노출
+  if (isIOS) {
+    document.getElementById('ios-guide').classList.remove('hidden');
+    document.getElementById('ios-arrow').style.display = 'flex';
+  } else if (isAndroid) {
+    // beforeinstallprompt가 곧 올 수 있으니 일단 안내는 보여주고,
+    // 위 핸들러가 발생하면 안내는 자동으로 숨겨짐
+    document.getElementById('android-guide').classList.remove('hidden');
+  } else {
+    document.getElementById('desktop-guide').classList.remove('hidden');
+  }
+})();
 </script>
 </body>
 </html>
