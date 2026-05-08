@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>꿀스테이 파트너센터 - 디바이스 미리보기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #1a1d23;
+    min-height: 100vh;
+    font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: #fff;
+    padding: 40px 20px 60px;
+  }
+  .header { text-align: center; margin-bottom: 40px; }
+  .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
+  .header p { font-size: 13px; color: #aaa; }
+
+  .stage {
+    display: flex; justify-content: center; align-items: flex-start;
+    gap: 50px; flex-wrap: wrap;
+  }
+
+  .device-wrap { display: flex; flex-direction: column; align-items: center; }
+  .device-label {
+    margin-top: 18px; background: #2a2f3a;
+    padding: 8px 18px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: #ddd;
+  }
+
+  /* iPhone */
+  .iphone {
+    position: relative; width: 320px; height: 660px;
+    background: #1d1d1f; border-radius: 48px; padding: 12px;
+    box-shadow: 0 0 0 2px #2c2c2e, 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .iphone .screen { width: 100%; height: 100%; background: #000; border-radius: 38px; overflow: hidden; position: relative; }
+  .iphone .island {
+    position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+    width: 100px; height: 30px; background: #000; border-radius: 999px; z-index: 10;
+  }
+  .iphone::before, .iphone::after { content: ''; position: absolute; background: #2c2c2e; border-radius: 2px; }
+  .iphone::before { left: -3px; top: 110px; width: 3px; height: 30px; }
+  .iphone::after  { right: -3px; top: 160px; width: 3px; height: 80px; }
+
+  /* Galaxy */
+  .galaxy {
+    position: relative; width: 320px; height: 660px;
+    background: #1a1a1a; border-radius: 36px; padding: 8px;
+    box-shadow: 0 0 0 2px #333, 0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .galaxy .screen { width: 100%; height: 100%; background: #000; border-radius: 30px; overflow: hidden; position: relative; }
+  .galaxy .punch {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 12px; background: #000; border-radius: 50%;
+    z-index: 10; box-shadow: inset 0 0 0 1px #1a1a1a;
+  }
+  .galaxy::after { content: ''; position: absolute; right: -3px; top: 180px; width: 3px; height: 100px; background: #333; border-radius: 2px; }
+
+  /* App content (chooser page replicated) */
+  .app {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #FFB300 0%, #FF8F00 100%);
+    color: #fff; padding: 50px 14px 14px;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+  }
+  .app::-webkit-scrollbar { display: none; }
+
+  .app .head { text-align: center; margin-bottom: 16px; }
+  .app .logo {
+    width: 56px; height: 56px; background: #fff; border-radius: 14px;
+    overflow: hidden; margin: 0 auto 8px;
+    box-shadow: 0 6px 14px rgba(0,0,0,.18);
+  }
+  .app .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .app h1 { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+  .app .head .sub { font-size: 11px; opacity: .92; }
+
+  .cards { display: flex; flex-direction: column; gap: 10px; }
+  .card {
+    background: rgba(255,255,255,.96); border-radius: 14px;
+    padding: 12px 14px; color: #333;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  }
+  .card-head {
+    display: flex; align-items: center; gap: 9px; margin-bottom: 9px;
+  }
+  .card-emoji {
+    width: 32px; height: 32px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; flex-shrink: 0;
+  }
+  .card-title { flex: 1; }
+  .card-title b { font-size: 13px; font-weight: 800; display: block; }
+  .card-title span { font-size: 10px; color: #777; display: block; margin-top: 1px; }
+  .card.motel .card-emoji   { background: #FFF1D6; }
+  .card.hotel .card-emoji   { background: #DBE8FF; }
+  .card.pension .card-emoji { background: #DCF1DD; }
+
+  .pbtn {
+    display: block; width: 100%; text-align: center;
+    font-weight: 800; font-size: 11.5px;
+    padding: 9px 8px; border-radius: 9px;
+    color: #fff; border: none;
+  }
+  .card.motel .pbtn   { background: #FF8F00; }
+  .card.hotel .pbtn   { background: #1976D2; }
+  .card.pension .pbtn { background: #388E3C; }
+  .sbtn {
+    display: block; width: 100%; text-align: center;
+    font-size: 10.5px; color: #666; background: #f5f5f5;
+    padding: 7px; border-radius: 8px; margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .footnote-mini {
+    text-align: center; margin-top: 14px; font-size: 10px; opacity: .9;
+  }
+
+  /* Safari/Chrome bars */
+  .safari-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(40,40,40,.95); backdrop-filter: blur(20px);
+    padding: 8px 12px 12px; display: flex; align-items: center;
+    gap: 12px; z-index: 5;
+  }
+  .safari-url {
+    flex: 1; background: rgba(255,255,255,.12);
+    border-radius: 10px; padding: 7px 10px;
+    font-size: 11px; color: #ddd;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .safari-share {
+    width: 24px; height: 24px;
+    background: rgba(255,255,255,.12); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: #4da3ff;
+  }
+
+  .chrome-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    background: #1f1f1f; padding: 30px 12px 8px;
+    display: flex; align-items: center; gap: 8px; z-index: 5;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .chrome-url {
+    flex: 1; background: rgba(255,255,255,.08);
+    border-radius: 16px; padding: 5px 10px;
+    font-size: 10.5px; color: #ddd;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .chrome-menu { color: #fff; font-weight: 700; font-size: 16px; padding: 0 4px; }
+
+  .ios-bottom-pad { height: 56px; }
+  .android-top-pad { height: 50px; }
+
+  @media (max-width: 760px) {
+    .stage { gap: 30px; }
+    .iphone, .galaxy { transform: scale(.85); margin: -50px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>📱 디바이스 미리보기</h1>
+    <p>모텔·호텔·펜션 3개 카드 + 각각 홈 화면 추가 버튼</p>
+  </div>
+
+  <div class="stage">
+
+    <!-- iPhone -->
+    <div class="device-wrap">
+      <div class="iphone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="app">
+            <div class="ios-bottom-pad"></div>
+            <div class="head">
+              <div class="logo"><img src="icon-192.png" alt="꿀스테이" /></div>
+              <h1>꿀스테이 파트너센터</h1>
+              <div class="sub">운영하시는 숙소 타입을 선택해주세요</div>
+            </div>
+            <div class="cards">
+              <div class="card motel">
+                <div class="card-head">
+                  <div class="card-emoji">🏨</div>
+                  <div class="card-title"><b>모텔</b><span>모텔 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+              <div class="card hotel">
+                <div class="card-head">
+                  <div class="card-emoji">🏢</div>
+                  <div class="card-title"><b>호텔</b><span>호텔 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+              <div class="card pension">
+                <div class="card-head">
+                  <div class="card-emoji">🌲</div>
+                  <div class="card-title"><b>펜션</b><span>펜션 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+            </div>
+            <div class="footnote-mini">홈 화면에 추가하면 앱처럼 한 번에 실행돼요</div>
+          </div>
+          <div class="safari-bar">
+            <span style="color:#888;font-size:11px;">←</span>
+            <div class="safari-url">coolstay-so.github.io</div>
+            <div class="safari-share">⬆︎</div>
+          </div>
+        </div>
+      </div>
+      <div class="device-label">📱 iPhone (Safari)</div>
+    </div>
+
+    <!-- Galaxy -->
+    <div class="device-wrap">
+      <div class="galaxy">
+        <div class="screen">
+          <div class="punch"></div>
+          <div class="chrome-bar">
+            <div class="chrome-url">🔒 coolstay-so.github.io</div>
+            <div class="chrome-menu">⋮</div>
+          </div>
+          <div class="app">
+            <div class="android-top-pad"></div>
+            <div class="head">
+              <div class="logo"><img src="icon-192.png" alt="꿀스테이" /></div>
+              <h1>꿀스테이 파트너센터</h1>
+              <div class="sub">운영하시는 숙소 타입을 선택해주세요</div>
+            </div>
+            <div class="cards">
+              <div class="card motel">
+                <div class="card-head">
+                  <div class="card-emoji">🏨</div>
+                  <div class="card-title"><b>모텔</b><span>모텔 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+              <div class="card hotel">
+                <div class="card-head">
+                  <div class="card-emoji">🏢</div>
+                  <div class="card-title"><b>호텔</b><span>호텔 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+              <div class="card pension">
+                <div class="card-head">
+                  <div class="card-emoji">🌲</div>
+                  <div class="card-title"><b>펜션</b><span>펜션 운영 사장님</span></div>
+                </div>
+                <div class="pbtn">📲 홈 화면에 추가하기</div>
+                <div class="sbtn">바로 들어가기 →</div>
+              </div>
+            </div>
+            <div class="footnote-mini">홈 화면에 추가하면 앱처럼 한 번에 실행돼요</div>
+          </div>
+        </div>
+      </div>
+      <div class="device-label">🤖 Galaxy (Chrome)</div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center; margin-top:40px; color:#888; font-size:12px; line-height:1.7;">
+    실제 동작: <a href="https://coolstay-so.github.io/partner/" target="_blank" style="color:#FFB300;">https://coolstay-so.github.io/partner/</a>
+    <br/>
+    💡 사장님이 카드에서 <b>모텔/호텔/펜션</b> 중 본인 숙소 타입을 누르면, 그 타입 전용 페이지로 이동해서 홈 화면에 추가됩니다.
+  </div>
+</body>
+</html>

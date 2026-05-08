@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>꿀스테이 파트너센터 - 펜션</title>
+
+<meta name="theme-color" content="#388E3C" />
+<meta name="description" content="꿀스테이 파트너센터 펜션 바로가기" />
+
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="파트너센터 펜션" />
+<link rel="apple-touch-icon" href="../icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../icon-192.png" />
+
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: linear-gradient(135deg, #66BB6A 0%, #2E7D32 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    color: #fff;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body { min-height: 100vh; }
+  .wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px; text-align: center; }
+  .logo { width: 96px; height: 96px; background: #fff; border-radius: 24px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+  .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .badge { display: inline-block; background: rgba(0,0,0,.18); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -.02em; }
+  .sub { font-size: 14px; opacity: .92; line-height: 1.55; margin-bottom: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #2E7D32; font-weight: 800; font-size: 16px; padding: 15px 28px; border-radius: 999px; text-decoration: none; border: none; box-shadow: 0 8px 20px rgba(0,0,0,.18); cursor: pointer; transition: transform .1s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn.ghost { background: rgba(255,255,255,.18); color: #fff; box-shadow: none; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.35); margin-top: 12px; font-size: 14px; padding: 12px 22px; }
+  .guide { margin-top: 22px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); border-radius: 16px; padding: 18px 20px; max-width: 380px; width: 100%; text-align: left; font-size: 14px; line-height: 1.6; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+  .guide-title { font-weight: 800; font-size: 15px; margin-bottom: 10px; }
+  .step { display: flex; gap: 12px; margin-bottom: 8px; align-items: flex-start; }
+  .step:last-child { margin-bottom: 0; }
+  .step-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #2E7D32; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .icon-inline { display: inline-flex; vertical-align: middle; width: 22px; height: 22px; background: rgba(255,255,255,.28); border-radius: 6px; align-items: center; justify-content: center; margin: 0 2px; font-size: 14px; font-weight: 700; }
+  .hidden { display: none !important; }
+  .back { position: absolute; top: 16px; left: 16px; color: #fff; opacity: .8; font-size: 14px; text-decoration: none; padding: 6px 12px; border-radius: 8px; background: rgba(0,0,0,.15); }
+
+  .ios-arrow-hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: none; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; animation: bounce 1.4s infinite ease-in-out; }
+  .ios-arrow-hint .bubble { background: #fff; color: #2E7D32; font-weight: 800; font-size: 13px; padding: 8px 14px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.2); white-space: nowrap; }
+  .ios-arrow-hint .arrow { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid #fff; }
+  @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  @media (display-mode: standalone) {
+    .install-section, .ios-arrow-hint, .back { display: none !important; }
+  }
+</style>
+</head>
+<body>
+  <a href="../" class="back">← 다른 타입 선택</a>
+  <div class="wrap">
+    <div class="logo"><img src="../icon-192.png" alt="펜션" /></div>
+    <span class="badge">🌲 펜션</span>
+    <h1>꿀스테이 파트너센터</h1>
+    <div class="sub">홈 화면에 추가하면<br/>앱처럼 한 번에 실행돼요</div>
+
+    <div class="install-section">
+      <div id="android-install" class="hidden">
+        <button class="btn" id="install-btn">📲 펜션 홈 화면에 추가하기</button>
+      </div>
+      <div id="ios-guide" class="guide hidden">
+        <div class="guide-title">📱 iPhone에서 추가하는 방법</div>
+        <div class="step"><div class="step-num">1</div><div>화면 하단 <b>공유 버튼 <span class="icon-inline">⬆︎</span></b> 누르기</div></div>
+        <div class="step"><div class="step-num">2</div><div>메뉴 내려서 <b>"홈 화면에 추가"</b></div></div>
+        <div class="step"><div class="step-num">3</div><div>우측 상단 <b>"추가"</b> 누르면 끝!</div></div>
+      </div>
+      <div id="android-guide" class="guide hidden">
+        <div class="guide-title">🤖 Android에서 추가하는 방법</div>
+        <div class="step"><div class="step-num">1</div><div>우측 상단 <b>⋮ 메뉴</b> 누르기</div></div>
+        <div class="step"><div class="step-num">2</div><div><b>"홈 화면에 추가"</b> 또는 <b>"앱 설치"</b></div></div>
+      </div>
+      <div id="desktop-guide" class="guide hidden">
+        <div class="guide-title">💡 휴대폰으로 열어주세요</div>
+        <div>이 페이지를 휴대폰 <b>Safari</b>(아이폰) 또는 <b>Chrome</b>(안드로이드)으로 열어주세요.</div>
+      </div>
+      <a class="btn ghost" href="https://pms-pension.coolstay.co.kr/pension-biz-mobile/login">바로 들어가기 →</a>
+    </div>
+  </div>
+
+  <div class="ios-arrow-hint" id="ios-arrow">
+    <div class="bubble">여기 공유 버튼!</div>
+    <div class="arrow"></div>
+  </div>
+
+<script>
+(function () {
+  var TARGET_URL = 'https://pms-pension.coolstay.co.kr/pension-biz-mobile/login';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+  var isAndroid = /Android/i.test(ua);
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  var autoInstall = new URLSearchParams(location.search).has('install');
+
+  if (isStandalone) { location.replace(TARGET_URL); return; }
+
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('android-install').classList.remove('hidden');
+    document.getElementById('android-guide').classList.add('hidden');
+    if (autoInstall) { setTimeout(function(){ triggerInstall(); }, 300); }
+  });
+
+  function triggerInstall() {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(choice){
+      if (choice && choice.outcome === 'accepted') {
+        document.getElementById('android-install').innerHTML =
+          '<div style="background:rgba(255,255,255,.95);color:#2e7d32;padding:16px 22px;border-radius:14px;font-weight:700;">✓ 홈 화면에 추가됐어요!</div>';
+      }
+      deferredPrompt = null;
+    });
+  }
+  document.getElementById('install-btn').addEventListener('click', triggerInstall);
+
+  if (isIOS) {
+    document.getElementById('ios-guide').classList.remove('hidden');
+    document.getElementById('ios-arrow').style.display = 'flex';
+  } else if (isAndroid) {
+    document.getElementById('android-guide').classList.remove('hidden');
+  } else {
+    document.getElementById('desktop-guide').classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
