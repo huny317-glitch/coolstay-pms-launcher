@@ -1,72 +1,45 @@
-"""아이콘 생성 스크립트 (PWA용 192/512 PNG)"""
-from PIL import Image, ImageDraw, ImageFont
+"""아이콘 생성 스크립트 (PWA용 192/512 PNG)
+- 원본 꿀벌 이미지를 받아 흰색 배경 + 안전영역 패딩 적용
+- maskable 아이콘 규격 준수 (안전영역: 중앙 80%)
+"""
+from PIL import Image
 import os
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
+SOURCE_IMAGE = r"C:\Users\huny3\Downloads\KakaoTalk_20250221_101738781_02.png"
+
+# 배경색 (브랜드 톤): 따뜻한 흰색
+BG_COLOR = (255, 251, 240, 255)  # 살짝 따뜻한 아이보리
+# 안전영역: 중앙 80% (= 패딩 10%)
+SAFE_RATIO = 0.80
+
 
 def make_icon(size: int, filename: str):
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
+    # 1) 둥근 사각형 배경(maskable 대비 = 단색 배경)
+    canvas = Image.new("RGBA", (size, size), BG_COLOR)
 
-    # 둥근 사각형 배경 (그라데이션 대신 단색 + 살짝 어두운 외곽)
-    radius = int(size * 0.22)
-    bg_color = (255, 179, 0, 255)  # #FFB300
-    draw.rounded_rectangle(
-        [(0, 0), (size, size)],
-        radius=radius,
-        fill=bg_color,
-    )
+    # 2) 원본 꿀벌 로드 (RGBA, 투명배경 유지)
+    bee = Image.open(SOURCE_IMAGE).convert("RGBA")
 
-    # 흰색 'PMS' 텍스트
-    text = "PMS"
-    font_size = int(size * 0.34)
-    font = None
-    for font_path in [
-        "C:/Windows/Fonts/malgunbd.ttf",
-        "C:/Windows/Fonts/arialbd.ttf",
-        "C:/Windows/Fonts/arial.ttf",
-    ]:
-        if os.path.exists(font_path):
-            try:
-                font = ImageFont.truetype(font_path, font_size)
-                break
-            except Exception:
-                continue
-    if font is None:
-        font = ImageFont.load_default()
+    # 3) safe zone 안에 들어가도록 리사이즈 (가로세로 비율 유지)
+    target = int(size * SAFE_RATIO)
+    bw, bh = bee.size
+    scale = min(target / bw, target / bh)
+    new_w, new_h = int(bw * scale), int(bh * scale)
+    bee_resized = bee.resize((new_w, new_h), Image.LANCZOS)
 
-    bbox = draw.textbbox((0, 0), text, font=font)
-    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-    tx = (size - tw) / 2 - bbox[0]
-    ty = (size - th) / 2 - bbox[1] - int(size * 0.04)
-    draw.text((tx, ty), text, font=font, fill=(255, 255, 255, 255))
-
-    # 하단 작은 라벨 '꿀스테이'
-    label = "꿀스테이"
-    label_size = int(size * 0.10)
-    label_font = None
-    for font_path in [
-        "C:/Windows/Fonts/malgun.ttf",
-        "C:/Windows/Fonts/malgunbd.ttf",
-    ]:
-        if os.path.exists(font_path):
-            try:
-                label_font = ImageFont.truetype(font_path, label_size)
-                break
-            except Exception:
-                continue
-    if label_font:
-        lbox = draw.textbbox((0, 0), label, font=label_font)
-        lw = lbox[2] - lbox[0]
-        lh = lbox[3] - lbox[1]
-        lx = (size - lw) / 2 - lbox[0]
-        ly = size - int(size * 0.20) - lbox[1]
-        draw.text((lx, ly), label, font=label_font, fill=(255, 255, 255, 230))
+    # 4) 중앙 배치
+    x = (size - new_w) // 2
+    y = (size - new_h) // 2
+    canvas.paste(bee_resized, (x, y), bee_resized)
 
     out_path = os.path.join(OUT_DIR, filename)
-    img.save(out_path, "PNG")
+    canvas.save(out_path, "PNG", optimize=True)
     print(f"saved: {out_path} ({size}x{size})")
 
+
 if __name__ == "__main__":
+    if not os.path.exists(SOURCE_IMAGE):
+        raise SystemExit(f"source not found: {SOURCE_IMAGE}")
     make_icon(192, "icon-192.png")
     make_icon(512, "icon-512.png")
