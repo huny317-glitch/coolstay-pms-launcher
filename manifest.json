@@ -1,7 +1,7 @@
 {
-  "name": "꿀스테이 PMS",
-  "short_name": "꿀스테이 PMS",
-  "description": "꿀스테이 파트너 모바일 PMS 바로가기",
+  "name": "꿀스테이 파트너센터",
+  "short_name": "꿀스테이 파트너센터",
+  "description": "꿀스테이 파트너센터 바로가기",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
